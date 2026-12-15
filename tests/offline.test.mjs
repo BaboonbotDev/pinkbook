@@ -36,8 +36,14 @@ const appReady = async () => {
   await page.waitForFunction(() => document.querySelectorAll('#nav a').length === 4 && !/กำลังเปิดสมุด/.test(document.querySelector('#view').textContent), null, { timeout: 15000 });
   await page.evaluate(() => document.fonts.ready);
 };
-const fontsOk = () => page.evaluate(() => ['Mitr', 'Fredoka'].every((f) => document.fonts.check(`500 16px "${f}"`, 'สวัสดี Pink')) &&
-  [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Mitr' && f.status === 'loaded'));
+// load one Thai face (Mitr) and one English face (Fredoka) from the bundled files; offline this must come from the cache
+const fontsOk = () => page.evaluate(async () => {
+  try {
+    const th = await document.fonts.load('500 16px "Mitr"', 'สวัสดี');
+    const en = await document.fonts.load('500 16px "Fredoka"', 'Pink');
+    return th.length > 0 && en.length > 0 && [...th, ...en].every((f) => f.status === 'loaded');
+  } catch { return false; }
+});
 
 // 1. online, first visit
 await page.goto(base);
