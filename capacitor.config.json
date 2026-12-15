@@ -1,0 +1,10 @@
+{
+  "appId": "th.pinkbook.app",
+  "appName": "Pink Book",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

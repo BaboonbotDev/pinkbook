@@ -1,0 +1,27 @@
+{
+  "name": "pink-book",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pink Book สมุดสุขภาพลูก: offline-first mother-and-child health book (PWA + Android)",
+  "scripts": {
+    "build": "node scripts/build-sw.mjs",
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "node tests/offline.test.mjs",
+    "cap:sync": "npm run build && npx cap sync android",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run cap:sync && cd android && ./gradlew bundleRelease assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}
