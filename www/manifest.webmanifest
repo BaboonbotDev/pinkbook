@@ -1,0 +1,21 @@
+{
+  "name": "Pink Book สมุดสุขภาพลูก",
+  "short_name": "Pink Book",
+  "description": "สมุดสุขภาพแม่และเด็กแบบดิจิทัล: วัคซีน การเติบโต พัฒนาการ ฟัน ใช้ได้แม้ไม่มีอินเทอร์เน็ต",
+  "lang": "th",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E4F5FF",
+  "theme_color": "#FF4D8D",
+  "categories": ["health", "medical", "kids", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
