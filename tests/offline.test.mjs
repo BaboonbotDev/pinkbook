@@ -65,7 +65,9 @@ check(await fontsOk(), 'offline: fonts still load');
 // use the app offline: switch the language to English, reload, and check the choice was kept on the device
 await page.goto(base);
 await appReady();
-await page.locator('[data-act="lang"][data-l="en"]').first().click();
+// the language buttons are in the Settings sheet (gear button in the top bar)
+await page.locator('[data-act="settings"]').first().click();
+await page.locator('[data-act="lang"][data-l="en"]:visible').first().click();
 await page.waitForFunction(() => /Vaccines/.test(document.querySelector('#nav').textContent));
 await page.reload();
 await appReady();
